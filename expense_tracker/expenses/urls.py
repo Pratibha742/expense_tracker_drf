@@ -1,0 +1,35 @@
+from django.urls import path
+from .views import (
+    AddExpenseView,EditExpensiveView, 
+    DeleteExpenseView,ListExpensiveView,
+    CreateCategoryView,ListCategoryView,
+    DeleteCategoryView,CreateReccuringExpenseView,
+    AddIncomeView,ListIncomeView,
+    EditIncomeView,DeleteIncomeView,
+    CreateRecurringIncomeView,AnalyticsView,
+    CreateBudgetView,BudgetTrackingView,
+    FinancialReportView,WeeklyReportView,
+    BudgetHistoryView,
+    
+)
+urlpatterns = [
+    path('add/', AddExpenseView.as_view()),
+    path('edit/<int:expense_id>/', EditExpensiveView.as_view()),
+    path('delete/<int:expense_id>/', DeleteExpenseView.as_view()),
+    path('list/', ListExpensiveView.as_view()),
+    path('category/create/',CreateCategoryView.as_view()),
+    path('category/list/', ListCategoryView.as_view()),
+    path('category/delete/<int:category_id>/', DeleteCategoryView.as_view()),
+    path('reccuring/create/',CreateReccuringExpenseView.as_view()), 
+    path('income/add/', AddIncomeView.as_view()),
+    path('income/list/', ListIncomeView.as_view()), 
+    path('income/edit/<int:income_id>/',EditIncomeView.as_view()),
+    path('income/edit/<int:income_id>/',DeleteIncomeView.as_view()),
+    path('income/recurring/create/', CreateRecurringIncomeView.as_view()),
+    path('analytics/', AnalyticsView.as_view()),
+    path('budget/create/', CreateBudgetView.as_view()),
+    path('budget/track/', BudgetTrackingView.as_view()),
+    path('reports/', FinancialReportView.as_view()),
+    path('reports/weekly/', WeeklyReportView.as_view()),
+    path('budget/history/', BudgetHistoryView.as_view()),
+    ]
